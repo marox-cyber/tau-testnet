@@ -1,0 +1,30 @@
+name: evidence
+
+# Re-runs the arithmetic record on every push and PR. Fast by design: no native build, no network.
+on:
+  push:
+    paths:
+      - 'evidence/**'
+      - '.github/workflows/evidence-arithmetic.yml'
+  pull_request:
+    paths:
+      - 'evidence/**'
+  workflow_dispatch:
+
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: bv[24] split arithmetic
+        run: python3 evidence/arithmetic/split_check.py
+      - name: shell scripts parse
+        run: |
+          for f in evidence/two_host/*.sh; do
+            bash -n "$f"
+            echo "ok $f"
+          done
