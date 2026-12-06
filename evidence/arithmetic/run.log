@@ -1,0 +1,16 @@
+# generated 2026-12-06T14:18:43Z
+# commit 80800fae919301c8fdabd256ff603453bd03865e
+# python Python 3.14.9
+# host Linux 7.0.0-44-generic x86_64
+
+  amount    bps  engine bv[24]    bv[64]  divide-first  recorded
+     101   2000             20        20            20  20
+    1000   2000            200       200           200  200
+    8388   2000           1677      1677          1677  1677
+    8389   2000              0      1677          1677  0
+   10000   2000            322      2000          2000  322
+
+first amount that overflows for 2000 bps: 8389 (product 16778000 > 16777215)
+
+FAILURES: 0
+EXIT=0
