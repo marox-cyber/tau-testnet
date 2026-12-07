@@ -24,7 +24,17 @@ jobs:
         run: python3 evidence/arithmetic/split_check.py
       - name: shell scripts parse
         run: |
-          for f in evidence/two_host/*.sh; do
+          # both evidence directories, listed explicitly: a directory that loses its
+          # scripts leaves a literal glob behind and fails the step, which is wanted.
+          for f in evidence/two_host/*.sh evidence/reorg/*.sh; do
             bash -n "$f"
+            echo "ok $f"
+          done
+      - name: python files compile
+        run: |
+          # only directories that actually hold Python: an unmatched glob would be passed
+          # to py_compile as a literal path and fail the step for the wrong reason.
+          for f in evidence/arithmetic/*.py evidence/reorg/*.py; do
+            python3 -m py_compile "$f"
             echo "ok $f"
           done
