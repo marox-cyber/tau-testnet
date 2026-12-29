@@ -9,7 +9,7 @@ on:
 jobs:
   unit-tests:
     name: Unit tests (mock Tau)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
 
@@ -52,7 +52,7 @@ jobs:
 
   native-tau-tests:
     name: Consensus tests (real Tau, in docker image)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
