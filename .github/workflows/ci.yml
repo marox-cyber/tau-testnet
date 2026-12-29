@@ -22,11 +22,6 @@ jobs:
           echo "LD_LIBRARY_PATH=${pythonLocation}/lib" >> "$GITHUB_ENV"
           echo "XDG_RUNTIME_DIR=/run/user/$(id -u)" >> "$GITHUB_ENV"
 
-      - name: Point Python and the user systemd manager at this runner
-        run: |
-          echo "LD_LIBRARY_PATH=\${pythonLocation}/lib" >> "\$GITHUB_ENV"
-          echo "XDG_RUNTIME_DIR=/run/user/\$(id -u)" >> "\$GITHUB_ENV"
-
       - name: Cache coincurve wheel
         uses: actions/cache@v4
         with:
